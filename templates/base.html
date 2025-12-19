@@ -622,6 +622,98 @@
         .show {
             opacity: 1;
         }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-toggle {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            line-height: 1;
+            /* Ensure it aligns well */
+        }
+
+        .dropdown-toggle:hover,
+        .dropdown-toggle:focus {
+            color: var(--accent-gold);
+            outline: none;
+        }
+
+        .dropdown-toggle::after {
+            display: none;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            /* Position below the button */
+            margin-top: 0.5rem;
+            /* Space between button and menu */
+            background-color: var(--bg-card);
+            min-width: 180px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            z-index: 1050;
+            /* Higher than nav */
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 0;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-menu a {
+            color: var(--text-secondary);
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            display: block;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--bg-hover);
+            color: var(--accent-gold);
+        }
+
+        /* Show the menu on hover or focus-within */
+        .dropdown:hover .dropdown-menu,
+        .dropdown:focus-within .dropdown-menu {
+            display: block;
+        }
+
+
+        /* Hamburger Icon Lines */
+        .hamburger-icon span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background-color: currentColor;
+            /* Inherit color */
+            margin: 4px 0;
+            transition: background-color 0.3s;
+            pointer-events: none;
+            /* Make sure clicks go to the button */
+        }
     </style>
 </head>
 
@@ -646,6 +738,21 @@
                     request.session.user.role }}</span></span>
             <a href="/dashboard">儀表板</a>
             <a href="/logout">登出</a>
+            <div class="dropdown">
+                <button class="dropdown-toggle" aria-label="Menu">
+                    <div class="hamburger-icon" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="/history">歷史記錄</a>
+                    <a href="/dashboard">我的專案</a>
+                    <a href="/ratings">我的評分</a>
+
+                </div>
+            </div>
             {% else %}
             <a href="/login">登入</a>
             <a href="/register">註冊</a>
